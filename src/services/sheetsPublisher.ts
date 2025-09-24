@@ -1,5 +1,5 @@
 import { google } from "googleapis";
-import {db} from "../../db/knex";
+import { db } from "../../db/knex";
 
 export async function  publishToSheets(sheetIds: string[], keyFilePath: string) {
   const auth = new google.auth.GoogleAuth({
@@ -17,7 +17,6 @@ export async function  publishToSheets(sheetIds: string[], keyFilePath: string) 
   const values = tariffs.map(t => [t.box_id, Number(t.coef), Number(t.price)]);
 
   for (const sheetId of sheetIds) {
-    console.log('sheetId:', sheetId);
     await sheets.spreadsheets.values.update({
       spreadsheetId: sheetId,
       range: 'stocks_coefs!A1',
@@ -26,7 +25,6 @@ export async function  publishToSheets(sheetIds: string[], keyFilePath: string) 
         values: [['Box ID', 'Coef', 'Price'], ...values],
       }
     });
-    console.log(`Обновлено в таблицу ${sheetId}`)
   }
 
 }

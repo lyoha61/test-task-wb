@@ -1,6 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config();
-
 export type Tariff = {
   box_id: string;
   coef: number;

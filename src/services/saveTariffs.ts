@@ -1,5 +1,5 @@
-import {Tariff} from "./fetchWbTariffs";
-import {db} from "../../db/knex";
+import { Tariff } from "./fetchWbTariffs";
+import { db } from "../../db/knex";
 
 export async function saveTariffs(tariffs: Tariff[]) {
   const today = new Date().toISOString().slice(0, 10);

@@ -11,5 +11,7 @@ yarn-error.log*
 .vscode/*
 
 .env
+.env.prod
 /secrets/
+dist
 .DS_Store
