@@ -1,11 +1,15 @@
 import { db } from "../db/knex";
+import { checkEnv } from "./config/checkEnv";
 import { startCron } from "./cron";
-import dotenv from "dotenv";
-dotenv.config();
+
+if (process.env.NODE_ENV === 'dev') {
+	import('dotenv').then(dotenv => dotenv.config()) ;
+}
 
 async function bootstrap() {
 	try {
 		await db.raw("SELECT 1");
+		checkEnv();
 		console.log('Сервис WB Tariffs запущен');
 
 		startCron();

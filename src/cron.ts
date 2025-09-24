@@ -24,7 +24,7 @@ async function updateTariffs() {
 }
 
 export function startCron() {
-	cron.schedule('* * * * *', () => {
+	cron.schedule('0 * * * *', () => {
 		console.log('Запуск cron-задачи...');
 		updateTariffs();
 	})

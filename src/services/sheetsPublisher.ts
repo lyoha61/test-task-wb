@@ -14,7 +14,12 @@ export async function  publishToSheets(sheetIds: string[], keyFilePath: string) 
     .where({ day: today })
     .orderBy('coef', 'asc');
 
-  const values = tariffs.map(t => [t.box_id, Number(t.coef), Number(t.price)]);
+  const values = tariffs.map(t => [
+    t.box_id, 
+    Number(t.coef), 
+    Number(t.price),
+    new Date(t.day).toISOString().slice(0, 10),
+  ]);
 
   for (const sheetId of sheetIds) {
     await sheets.spreadsheets.values.update({
@@ -22,7 +27,7 @@ export async function  publishToSheets(sheetIds: string[], keyFilePath: string) 
       range: 'stocks_coefs!A1',
       valueInputOption: 'RAW',
       requestBody: {
-        values: [['Box ID', 'Coef', 'Price'], ...values],
+        values: [['Box ID', 'Coef', 'Price', 'Day'], ...values],
       }
     });
   }
